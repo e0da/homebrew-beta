@@ -1,0 +1,45 @@
+{
+  "arch": "arm64",
+  "base": "51fed7eb045f4948c179fd7c0e2f52e13ebd035d",
+  "clean": true,
+  "command": [
+    "sh",
+    "scripts/local-checks"
+  ],
+  "head": "ce71479c2b702fd7eff8bef505dc1cffc89640d0",
+  "history_checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "51fed7eb045f4948c179fd7c0e2f52e13ebd035d",
+        "ce71479c2b702fd7eff8bef505dc1cffc89640d0"
+      ],
+      "result": 0
+    },
+    {
+      "command": [
+        "gitleaks",
+        "git",
+        "--redact=100",
+        "--no-banner",
+        "--log-opts=51fed7eb045f4948c179fd7c0e2f52e13ebd035d..ce71479c2b702fd7eff8bef505dc1cffc89640d0"
+      ],
+      "result": 0
+    }
+  ],
+  "host": "aero",
+  "platform": "Darwin",
+  "prepare": [],
+  "profile": "e0da-local-v1",
+  "result": 0,
+  "tested_head": "ce71479c2b702fd7eff8bef505dc1cffc89640d0",
+  "tools": {
+    "brew --version": "Homebrew 7.0.17-35-gf6daa52",
+    "gitleaks version": "8.30.1",
+    "ruby --version": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [arm64-darwin25]"
+  },
+  "tree": "5cf65fe33198b8d17218f5ff08f26fdd287ce6f8",
+  "verified_at": "2026-12-02T00:34:54.217821+00:00"
+}
