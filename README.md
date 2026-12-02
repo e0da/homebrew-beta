@@ -32,3 +32,14 @@ See [Formula](Formula) for the available products.
 ## Formula CI
 
 Pull requests and main pushes that change formulas run Ruby syntax and Homebrew metadata audits on a disposable hosted macOS runner. The check installs no formula. Lenair and Mozak keep explicit version stanzas because their shared release publisher requires and updates those lines; Homebrew's version audit is excluded for those two generated formulas. CI separately requires those explicit version lines. All other metadata audits still run, and other formulas retain version auditing.
+
+## Local verification
+
+Run `scripts/verify-local` with mise and Python 3 available. Audits the candidate formulae in a temporary tap with an isolated trust configuration.
+The command checks a committed candidate in a disposable checkout and scans
+its Git history for secrets.
+
+After pushing the candidate, run
+`scripts/verify-local --publish-to e0da/homebrew-beta --branch <branch>` to publish
+the receipt and the `verification` status for that exact head. Verify every
+head in the selected merge prefix.
