@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+scratch=$(mktemp -d)
+tap_name=e0da/verification-$(basename "$scratch" | tr -cd '[:alnum:]' | tr '[:upper:]' '[:lower:]')
+export XDG_CONFIG_HOME="$scratch/config"
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1
+brew tap "$tap_name" "$PWD"
+trap 'brew untap "$tap_name" >/dev/null 2>&1; rm -rf "$scratch"' EXIT
+brew trust --tap "$tap_name"
+git -C "$(brew --repo "$tap_name")" checkout --quiet --detach "$(git rev-parse HEAD)"
+for formula in Formula/*.rb; do ruby -c "$formula"; done
+for formula in Formula/*.rb; do
+  name=$(basename "$formula" .rb)
+  case "$name" in
+    lenair|mozak)
+      grep -Eq '^  version "[^"]+"$' "$formula"
+      brew audit --skip-style --except=version "$tap_name/$name" ;;
+    *) brew audit --skip-style "$tap_name/$name" ;;
+  esac
+done
