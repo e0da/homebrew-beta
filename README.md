@@ -27,8 +27,8 @@ assets are public, so `brew install` needs no token at all.
 
 See [Formula](Formula) for the available products.
 
-- [Mozak beta guide](docs/mozak.md) covers installation, upgrades, and configuration for the browser automation CLI and MCP server.
+Mozak has moved to [`e0da/homebrew-tap`](https://github.com/e0da/homebrew-tap) (`brew install e0da/tap/mozak`). Existing installations migrate automatically via [`tap_migrations.json`](tap_migrations.json).
 
 ## Formula CI
 
-Pull requests and main pushes that change formulas run Ruby syntax and Homebrew metadata audits on a disposable hosted macOS runner. The check installs no formula. Lenair and Mozak keep explicit version stanzas because their shared release publisher requires and updates those lines; Homebrew's version audit is excluded for those two generated formulas. CI separately requires those explicit version lines. All other metadata audits still run, and other formulas retain version auditing.
+Pull requests and main pushes that change formulas run Ruby syntax and Homebrew metadata audits on a disposable hosted macOS runner. The check installs no formula. Lenair keeps an explicit version stanza because its shared release publisher requires and updates that line; Homebrew's version audit is excluded for that generated formula. CI separately requires that explicit version line. All other metadata audits still run, and other formulas retain version auditing.
