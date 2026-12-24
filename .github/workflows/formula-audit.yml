@@ -33,7 +33,7 @@ jobs:
           for formula in Formula/*.rb; do
             ruby -c "$formula"
           done
-          for formula in Formula/lenair.rb Formula/mozak.rb; do
+          for formula in Formula/lenair.rb; do
             grep -Eq '^  version "[^"]+"$' "$formula"
           done
       - name: Audit the checked-out tap
@@ -45,7 +45,7 @@ jobs:
             name="${name%.rb}"
             audit_flags=(--skip-style)
             case "$name" in
-              lenair|mozak) audit_flags+=(--except=version) ;;
+              lenair) audit_flags+=(--except=version) ;;
             esac
             brew audit "${audit_flags[@]}" "e0da/beta/$name"
           done
